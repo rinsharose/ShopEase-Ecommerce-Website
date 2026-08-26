@@ -50,6 +50,3 @@ ShopEase
 
 Rinsha Rose J
 
-Author
-
-Rinsha Rose J
