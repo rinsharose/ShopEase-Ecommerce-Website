@@ -1,0 +1,305 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background:
+        radial-gradient(circle at 10% 20%, #6366f1 0%, transparent 25%),
+        radial-gradient(circle at 90% 80%, #ec4899 0%, transparent 25%),
+        linear-gradient(135deg, #0f172a, #1e1b4b);
+
+    overflow: hidden;
+}
+
+/* Decorative circles */
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(5px);
+    opacity: 0.35;
+}
+
+body::before {
+    width: 250px;
+    height: 250px;
+    background: #818cf8;
+    top: -80px;
+    left: -80px;
+}
+
+body::after {
+    width: 300px;
+    height: 300px;
+    background: #f472b6;
+    bottom: -120px;
+    right: -100px;
+}
+
+
+/* Login container */
+
+.login-container {
+    width: 100%;
+    padding: 20px;
+}
+
+
+/* Glass Login Card */
+
+.login-box {
+    position: relative;
+    max-width: 430px;
+    margin: auto;
+
+    padding: 45px 40px;
+
+    background: rgba(255, 255, 255, 0.12);
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+
+    border-radius: 24px;
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.4);
+
+    color: white;
+}
+
+
+/* Logo */
+
+.login-box h1 {
+    text-align: center;
+
+    font-size: 38px;
+    font-weight: 700;
+
+    margin-bottom: 8px;
+
+    background: linear-gradient(
+        90deg,
+        #ffffff,
+        #c7d2fe
+    );
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.welcome {
+    text-align: center;
+
+    color: #dbeafe;
+
+    font-size: 15px;
+
+    margin-bottom: 35px;
+}
+
+
+/* Labels */
+
+form label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    color: #f1f5f9;
+}
+
+
+/* Input fields */
+
+form input[type="email"],
+form input[type="password"] {
+
+    width: 100%;
+
+    padding: 14px 16px;
+
+    margin-bottom: 20px;
+
+    border: 1px solid rgba(255,255,255,0.25);
+
+    border-radius: 10px;
+
+    outline: none;
+
+    background: rgba(255,255,255,0.1);
+
+    color: white;
+
+    font-size: 15px;
+
+    transition: 0.3s;
+}
+
+form input::placeholder {
+    color: #cbd5e1;
+}
+
+form input[type="email"]:focus,
+form input[type="password"]:focus {
+
+    border-color: #a5b4fc;
+
+    background: rgba(255,255,255,0.16);
+
+    box-shadow:
+        0 0 0 3px rgba(129,140,248,0.2);
+}
+
+
+/* Options */
+
+.options {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    font-size: 13px;
+
+    margin-bottom: 25px;
+}
+
+.remember {
+
+    display: flex !important;
+
+    align-items: center;
+
+    gap: 7px;
+
+    margin: 0 !important;
+
+    color: #e2e8f0;
+}
+
+.remember input {
+    accent-color: #818cf8;
+}
+
+.options a {
+
+    color: #c7d2fe;
+
+    text-decoration: none;
+
+    transition: 0.3s;
+}
+
+.options a:hover {
+    color: white;
+}
+
+
+/* Login Button */
+
+button {
+
+    width: 100%;
+
+    padding: 14px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: linear-gradient(
+        135deg,
+        #6366f1,
+        #8b5cf6
+    );
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 8px 20px rgba(99,102,241,0.35);
+
+    transition: 0.3s;
+}
+
+button:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 12px 25px rgba(99,102,241,0.5);
+}
+
+
+/* Signup */
+
+.signup {
+
+    text-align: center;
+
+    margin-top: 25px;
+
+    color: #cbd5e1;
+
+    font-size: 14px;
+}
+
+.signup a {
+
+    color: #c7d2fe;
+
+    font-weight: 600;
+
+    text-decoration: none;
+}
+
+.signup a:hover {
+    color: white;
+}
+
+
+/* Mobile */
+
+@media (max-width: 500px) {
+
+    .login-box {
+
+        padding: 35px 25px;
+
+        border-radius: 20px;
+    }
+
+    .login-box h1 {
+
+        font-size: 32px;
+    }
+
+    .options {
+
+        font-size: 12px;
+    }
+}
