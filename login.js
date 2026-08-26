@@ -25,7 +25,3 @@ document
     });
 
 
-function showSignup() {
-
-    alert("Sign Up page will be added next.");
-}
