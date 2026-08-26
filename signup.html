@@ -3,7 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>ShopEase - Create Account</title>
+
+    <!-- Font Awesome - Code Based Icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
     <style>
         * {
@@ -16,17 +21,46 @@
         body {
             min-height: 100vh;
             background:
-                radial-gradient(circle at 15% 20%, rgba(65, 105, 225, 0.25), transparent 30%),
-                radial-gradient(circle at 85% 80%, rgba(255, 0, 150, 0.22), transparent 30%),
-                linear-gradient(135deg, #071a49, #101f55 45%, #35105d);
+                radial-gradient(circle at 10% 20%, rgba(80, 100, 255, 0.18), transparent 25%),
+                radial-gradient(circle at 90% 80%, rgba(255, 0, 160, 0.18), transparent 25%),
+                linear-gradient(135deg, #071b52, #10194f, #35104f);
+
             color: white;
             display: flex;
             flex-direction: column;
+            overflow-x: hidden;
         }
 
-        /* NAVBAR */
+        /* Background decoration */
 
-        .navbar {
+        body::before {
+            content: "";
+            position: fixed;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: rgba(90, 120, 255, 0.12);
+            left: 5%;
+            bottom: 8%;
+            filter: blur(2px);
+            pointer-events: none;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: rgba(255, 50, 180, 0.10);
+            right: 8%;
+            top: 35%;
+            pointer-events: none;
+        }
+
+        /* Header */
+
+        header {
             width: 100%;
             padding: 25px 5%;
             display: flex;
@@ -35,265 +69,344 @@
         }
 
         .logo {
-            font-size: 28px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 27px;
             font-weight: bold;
         }
 
+        .logo i {
+            color: #ff3fa4;
+            font-size: 28px;
+        }
+
         .logo span {
-            color: #ff3c9e;
+            color: #ff3fa4;
         }
 
         .login-area {
             display: flex;
             align-items: center;
             gap: 18px;
-            color: #d5d8e8;
+            color: #d7d7e8;
             font-size: 14px;
         }
 
         .login-btn {
             text-decoration: none;
-            color: #ff4ca5;
-            border: 1px solid #ff3c9e;
+            color: #ff3fa4;
+            border: 1px solid #ff3fa4;
             padding: 10px 22px;
             border-radius: 9px;
+            font-weight: bold;
             transition: 0.3s;
         }
 
         .login-btn:hover {
-            background: #ff3c9e;
+            background: #ff3fa4;
             color: white;
+            box-shadow: 0 0 20px rgba(255, 63, 164, 0.5);
         }
 
-        /* BACKGROUND DECORATION */
+        /* Main */
 
-        .dots {
-            position: absolute;
-            width: 150px;
-            height: 120px;
-            background-image: radial-gradient(#ffffff 1px, transparent 1px);
-            background-size: 14px 14px;
-            opacity: 0.15;
-        }
-
-        .dots-left {
-            left: 5%;
-            top: 25%;
-        }
-
-        .dots-right {
-            right: 5%;
-            bottom: 18%;
-        }
-
-        .circle {
-            position: absolute;
-            border-radius: 50%;
-            background: rgba(255,255,255,0.05);
-        }
-
-        .circle-one {
-            width: 100px;
-            height: 100px;
-            left: 17%;
-            bottom: 18%;
-        }
-
-        .circle-two {
-            width: 40px;
-            height: 40px;
-            right: 17%;
-            top: 35%;
-        }
-
-        /* SIGNUP BOX */
-
-        .signup-container {
-            width: 100%;
+        main {
             flex: 1;
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 20px;
+            padding: 25px 20px 50px;
         }
 
-        .signup-box {
-            width: 430px;
-            max-width: 95%;
-            background: rgba(10, 27, 65, 0.90);
-            border: 1px solid rgba(255,255,255,0.15);
+        /* Signup Card */
+
+        .signup-card {
+            width: 100%;
+            max-width: 460px;
+            padding: 35px 38px;
+            background: rgba(9, 20, 53, 0.88);
+            border: 1px solid rgba(255, 255, 255, 0.14);
             border-radius: 20px;
-            padding: 35px;
-            box-shadow: 0 25px 70px rgba(0,0,0,0.45);
-            backdrop-filter: blur(15px);
+            box-shadow:
+                0 25px 70px rgba(0, 0, 0, 0.35),
+                0 0 35px rgba(120, 40, 255, 0.12);
+
+            backdrop-filter: blur(14px);
         }
 
-        /* ICON */
+        /* Account Icon */
 
-        .signup-icon {
-            width: 65px;
-            height: 65px;
-            margin: 0 auto 15px;
+        .account-icon {
+            width: 68px;
+            height: 68px;
+            margin: 0 auto 18px;
+
             border-radius: 50%;
+
             display: flex;
             justify-content: center;
             align-items: center;
-            font-size: 30px;
-            background: linear-gradient(135deg, #8b35ff, #ff3c9e);
-            box-shadow: 0 0 25px rgba(255,60,158,0.35);
+
+            background: linear-gradient(135deg, #a638ff, #ff3f91);
+
+            box-shadow: 0 0 25px rgba(255, 50, 160, 0.35);
+
+            font-size: 28px;
         }
 
-        .signup-box h1 {
+        .signup-card h1 {
             text-align: center;
-            font-size: 27px;
+            font-size: 28px;
             margin-bottom: 8px;
         }
 
         .subtitle {
             text-align: center;
-            color: #b7bdd4;
+            color: #aeb5ce;
             font-size: 14px;
-            margin-bottom: 28px;
+            margin-bottom: 30px;
         }
 
-        /* INPUTS */
+        /* Labels */
 
-        .input-group {
-            margin-bottom: 18px;
+        .form-group {
+            margin-bottom: 19px;
         }
 
-        .input-group label {
+        .form-group label {
             display: block;
             margin-bottom: 8px;
             font-size: 14px;
-            color: #f0f1f7;
+            font-weight: 600;
+            color: #eeeeF7;
         }
+
+        /* Input */
 
         .input-box {
             position: relative;
-        }
-
-        .input-box span {
-            position: absolute;
-            left: 15px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: #aeb5cb;
-            font-size: 17px;
+            width: 100%;
         }
 
         .input-box input {
             width: 100%;
             height: 52px;
+
             padding: 0 45px;
-            border: 1px solid rgba(255,255,255,0.18);
+
             border-radius: 10px;
-            outline: none;
-            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+
+            background: rgba(255, 255, 255, 0.045);
+
             color: white;
             font-size: 14px;
+
+            outline: none;
+
             transition: 0.3s;
         }
 
         .input-box input::placeholder {
-            color: #7e879f;
+            color: #7f88a5;
         }
 
         .input-box input:focus {
-            border-color: #ff3c9e;
-            box-shadow: 0 0 0 3px rgba(255,60,158,0.10);
+            border-color: #ff3f9f;
+            background: rgba(255, 255, 255, 0.07);
+            box-shadow: 0 0 0 3px rgba(255, 63, 159, 0.10);
         }
 
-        .eye {
+        /* Left icons */
+
+        .input-icon {
             position: absolute;
-            right: 15px;
-            left: auto !important;
-            cursor: pointer;
+            left: 16px;
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            color: #aeb5ce;
+            font-size: 16px;
+
+            pointer-events: none;
         }
 
-        /* SIGNUP BUTTON */
+        /* Eye icon */
 
-        .signup-btn {
+        .toggle-password {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            color: #aeb5ce;
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+        .toggle-password:hover {
+            color: #ff3f9f;
+        }
+
+        /* Error */
+
+        .error-message {
+            display: none;
+            color: #ff6b91;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        /* Sign Up Button */
+
+        .signup-button {
             width: 100%;
             height: 52px;
+
             border: none;
             border-radius: 10px;
-            background: linear-gradient(90deg, #c43bd6, #ff3c8f);
+
+            background: linear-gradient(
+                90deg,
+                #b43aff,
+                #ff3b8d
+            );
+
             color: white;
+
             font-size: 16px;
             font-weight: bold;
+
             cursor: pointer;
+
             transition: 0.3s;
+
             margin-top: 5px;
         }
 
-        .signup-btn:hover {
+        .signup-button:hover {
             transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(255,60,143,0.3);
+            box-shadow: 0 10px 25px rgba(255, 50, 150, 0.3);
         }
 
-        /* DIVIDER */
+        .signup-button:active {
+            transform: scale(0.98);
+        }
+
+        /* Divider */
 
         .divider {
             display: flex;
             align-items: center;
             gap: 12px;
-            margin: 25px 0;
-            color: #8f96aa;
+
+            margin: 25px 0 18px;
+
+            color: #9099b7;
             font-size: 13px;
         }
 
         .divider::before,
         .divider::after {
             content: "";
-            flex: 1;
             height: 1px;
-            background: rgba(255,255,255,0.15);
+            flex: 1;
+            background: rgba(255, 255, 255, 0.15);
         }
 
-        /* SOCIAL */
+        /* Social buttons */
 
         .social-buttons {
             display: flex;
-            gap: 15px;
+            gap: 12px;
         }
 
         .social-btn {
             flex: 1;
-            height: 48px;
-            border: none;
+
+            height: 46px;
+
             border-radius: 9px;
+            border: none;
+
             background: white;
             color: #222;
+
+            font-size: 14px;
             font-weight: 600;
+
             cursor: pointer;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 9px;
+
             transition: 0.3s;
         }
 
         .social-btn:hover {
             transform: translateY(-2px);
+            box-shadow: 0 7px 18px rgba(0, 0, 0, 0.25);
         }
 
-        /* TERMS */
+        .google-icon {
+            color: #4285f4;
+        }
+
+        .github-icon {
+            color: #111;
+        }
+
+        /* Terms */
 
         .terms {
             text-align: center;
-            color: #9da5bb;
-            font-size: 12px;
-            line-height: 1.6;
             margin-top: 22px;
+
+            color: #8e97b5;
+            font-size: 11px;
+            line-height: 1.6;
         }
 
         .terms a {
-            color: #ff4ca5;
+            color: #ff3f9f;
             text-decoration: none;
         }
 
-        /* MOBILE */
+        .terms a:hover {
+            text-decoration: underline;
+        }
+
+        /* Success message */
+
+        .success-message {
+            display: none;
+
+            text-align: center;
+
+            margin-top: 15px;
+            padding: 12px;
+
+            border-radius: 8px;
+
+            background: rgba(0, 220, 150, 0.12);
+            border: 1px solid rgba(0, 220, 150, 0.25);
+
+            color: #5ff0b6;
+
+            font-size: 13px;
+        }
+
+        /* Responsive */
 
         @media (max-width: 600px) {
 
-            .navbar {
+            header {
                 padding: 20px;
             }
 
@@ -305,11 +418,20 @@
                 display: none;
             }
 
-            .signup-box {
-                padding: 28px 22px;
+            .login-btn {
+                padding: 8px 16px;
             }
 
-            .signup-box h1 {
+            main {
+                padding: 15px;
+            }
+
+            .signup-card {
+                padding: 28px 22px;
+                border-radius: 16px;
+            }
+
+            .signup-card h1 {
                 font-size: 24px;
             }
 
@@ -322,39 +444,33 @@
 
 <body>
 
-    <!-- NAVBAR -->
-
-    <header class="navbar">
+    <!-- HEADER -->
+    <header>
 
         <div class="logo">
-            🛍️ Shop<span>Ease</span>
+            <i class="fa-solid fa-bag-shopping"></i>
+            Shop<span>Ease</span>
         </div>
 
         <div class="login-area">
             <span>Already have an account?</span>
-            <a href="login.html" class="login-btn">Login</a>
+
+            <a href="index.html" class="login-btn">
+                Login
+            </a>
         </div>
 
     </header>
 
 
-    <!-- DECORATIONS -->
+    <!-- MAIN -->
+    <main>
 
-    <div class="dots dots-left"></div>
-    <div class="dots dots-right"></div>
+        <div class="signup-card">
 
-    <div class="circle circle-one"></div>
-    <div class="circle circle-two"></div>
-
-
-    <!-- SIGNUP -->
-
-    <main class="signup-container">
-
-        <div class="signup-box">
-
-            <div class="signup-icon">
-                👤+
+            <!-- REAL CODE ICON -->
+            <div class="account-icon">
+                <i class="fa-solid fa-user-plus"></i>
             </div>
 
             <h1>Create Account</h1>
@@ -364,119 +480,157 @@
             </p>
 
 
-            <!-- EMAIL -->
+            <!-- SIGNUP FORM -->
+            <form id="signupForm">
 
-            <div class="input-group">
+                <!-- EMAIL -->
+                <div class="form-group">
 
-                <label>Email</label>
+                    <label for="email">
+                        Email
+                    </label>
 
-                <div class="input-box">
+                    <div class="input-box">
 
-                    <span>✉</span>
+                        <i class="fa-solid fa-envelope input-icon"></i>
 
-                    <input
-                        type="email"
-                        id="email"
-                        placeholder="Enter your email"
-                        required
-                    >
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="Enter your email"
+                            autocomplete="email"
+                            required
+                        >
 
-                </div>
+                    </div>
 
-            </div>
-
-
-            <!-- PASSWORD -->
-
-            <div class="input-group">
-
-                <label>Password</label>
-
-                <div class="input-box">
-
-                    <span>🔒</span>
-
-                    <input
-                        type="password"
-                        id="password"
-                        placeholder="Create a password"
-                        required
-                    >
-
-                    <span class="eye" onclick="togglePassword('password')">
-                        👁
-                    </span>
+                    <div class="error-message" id="emailError">
+                        Please enter a valid email address.
+                    </div>
 
                 </div>
 
-            </div>
 
+                <!-- PASSWORD -->
+                <div class="form-group">
 
-            <!-- CONFIRM PASSWORD -->
+                    <label for="password">
+                        Password
+                    </label>
 
-            <div class="input-group">
+                    <div class="input-box">
 
-                <label>Confirm Password</label>
+                        <i class="fa-solid fa-lock input-icon"></i>
 
-                <div class="input-box">
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Create a password"
+                            autocomplete="new-password"
+                            required
+                        >
 
-                    <span>🔒</span>
+                        <i
+                            class="fa-solid fa-eye toggle-password"
+                            onclick="togglePassword('password', this)"
+                        ></i>
 
-                    <input
-                        type="password"
-                        id="confirmPassword"
-                        placeholder="Confirm your password"
-                        required
-                    >
-
-                    <span class="eye"
-                          onclick="togglePassword('confirmPassword')">
-                        👁
-                    </span>
+                    </div>
 
                 </div>
 
+
+                <!-- CONFIRM PASSWORD -->
+                <div class="form-group">
+
+                    <label for="confirmPassword">
+                        Confirm Password
+                    </label>
+
+                    <div class="input-box">
+
+                        <i class="fa-solid fa-lock input-icon"></i>
+
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            placeholder="Confirm your password"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                        <i
+                            class="fa-solid fa-eye toggle-password"
+                            onclick="togglePassword('confirmPassword', this)"
+                        ></i>
+
+                    </div>
+
+                    <div class="error-message" id="passwordError">
+                        Passwords do not match.
+                    </div>
+
+                </div>
+
+
+                <!-- SIGN UP -->
+                <button
+                    type="submit"
+                    class="signup-button"
+                >
+                    <i class="fa-solid fa-user-plus"></i>
+                    &nbsp; Sign Up
+                </button>
+
+            </form>
+
+
+            <!-- SUCCESS -->
+            <div
+                class="success-message"
+                id="successMessage"
+            >
+                <i class="fa-solid fa-circle-check"></i>
+                Account created successfully!
             </div>
-
-
-            <!-- SIGN UP -->
-
-            <button class="signup-btn" onclick="signup()">
-                Sign Up
-            </button>
 
 
             <!-- DIVIDER -->
-
             <div class="divider">
                 or sign up with
             </div>
 
 
             <!-- SOCIAL -->
-
             <div class="social-buttons">
 
-                <button class="social-btn">
-                    🌐 Google
+                <button
+                    type="button"
+                    class="social-btn"
+                    onclick="googleSignup()"
+                >
+                    <i class="fa-brands fa-google google-icon"></i>
+                    Google
                 </button>
 
-                <button class="social-btn">
-                    ⚫ GitHub
+                <button
+                    type="button"
+                    class="social-btn"
+                    onclick="githubSignup()"
+                >
+                    <i class="fa-brands fa-github github-icon"></i>
+                    GitHub
                 </button>
 
             </div>
 
 
             <!-- TERMS -->
-
             <p class="terms">
-
                 By signing up, you agree to our
                 <a href="#">Terms & Conditions</a>
                 and
                 <a href="#">Privacy Policy</a>.
-
             </p>
 
         </div>
@@ -484,60 +638,132 @@
     </main>
 
 
+    <!-- JAVASCRIPT -->
     <script>
 
-        function togglePassword(id) {
+        // Show / Hide Password
+        function togglePassword(inputId, icon) {
 
-            const input = document.getElementById(id);
+            const input = document.getElementById(inputId);
 
             if (input.type === "password") {
+
                 input.type = "text";
+
+                icon.classList.remove("fa-eye");
+                icon.classList.add("fa-eye-slash");
+
             } else {
+
                 input.type = "password";
+
+                icon.classList.remove("fa-eye-slash");
+                icon.classList.add("fa-eye");
             }
+        }
+
+
+        // Signup validation
+        document
+            .getElementById("signupForm")
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+                const email =
+                    document.getElementById("email").value.trim();
+
+                const password =
+                    document.getElementById("password").value;
+
+                const confirmPassword =
+                    document.getElementById("confirmPassword").value;
+
+                const emailError =
+                    document.getElementById("emailError");
+
+                const passwordError =
+                    document.getElementById("passwordError");
+
+                const successMessage =
+                    document.getElementById("successMessage");
+
+
+                // Reset errors
+                emailError.style.display = "none";
+                passwordError.style.display = "none";
+                successMessage.style.display = "none";
+
+
+                // Email validation
+                const emailPattern =
+                    /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+                if (!emailPattern.test(email)) {
+
+                    emailError.style.display = "block";
+
+                    return;
+                }
+
+
+                // Password length
+                if (password.length < 6) {
+
+                    passwordError.textContent =
+                        "Password must contain at least 6 characters.";
+
+                    passwordError.style.display = "block";
+
+                    return;
+                }
+
+
+                // Password match
+                if (password !== confirmPassword) {
+
+                    passwordError.textContent =
+                        "Passwords do not match.";
+
+                    passwordError.style.display = "block";
+
+                    return;
+                }
+
+
+                // Success
+                successMessage.style.display = "block";
+
+                // Save basic demo data locally
+                localStorage.setItem(
+                    "shopEaseUser",
+                    JSON.stringify({
+                        email: email
+                    })
+                );
+
+                // Clear form
+                document.getElementById("signupForm").reset();
+
+            });
+
+
+        // Google button
+        function googleSignup() {
+
+            alert(
+                "Google signup will be connected when the backend authentication is added."
+            );
 
         }
 
 
-        function signup() {
+        // GitHub button
+        function githubSignup() {
 
-            const email =
-                document.getElementById("email").value.trim();
-
-            const password =
-                document.getElementById("password").value;
-
-            const confirmPassword =
-                document.getElementById("confirmPassword").value;
-
-
-            if (!email || !password || !confirmPassword) {
-
-                alert("Please fill in all fields.");
-
-                return;
-            }
-
-
-            if (password !== confirmPassword) {
-
-                alert("Passwords do not match.");
-
-                return;
-            }
-
-
-            if (password.length < 6) {
-
-                alert("Password must contain at least 6 characters.");
-
-                return;
-            }
-
-
-            alert("Account created successfully! 🎉");
-
-            window.location.href = "login.html";
+            alert(
+                "GitHub signup will be connected when the backend authentication is added."
+            );
 
         }
 
