@@ -3,72 +3,544 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ShopEase - Sign Up</title>
-    <link rel="stylesheet" href="login.css">
+    <title>ShopEase - Create Account</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 15% 20%, rgba(65, 105, 225, 0.25), transparent 30%),
+                radial-gradient(circle at 85% 80%, rgba(255, 0, 150, 0.22), transparent 30%),
+                linear-gradient(135deg, #071a49, #101f55 45%, #35105d);
+            color: white;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            width: 100%;
+            padding: 25px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #ff3c9e;
+        }
+
+        .login-area {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            color: #d5d8e8;
+            font-size: 14px;
+        }
+
+        .login-btn {
+            text-decoration: none;
+            color: #ff4ca5;
+            border: 1px solid #ff3c9e;
+            padding: 10px 22px;
+            border-radius: 9px;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            background: #ff3c9e;
+            color: white;
+        }
+
+        /* BACKGROUND DECORATION */
+
+        .dots {
+            position: absolute;
+            width: 150px;
+            height: 120px;
+            background-image: radial-gradient(#ffffff 1px, transparent 1px);
+            background-size: 14px 14px;
+            opacity: 0.15;
+        }
+
+        .dots-left {
+            left: 5%;
+            top: 25%;
+        }
+
+        .dots-right {
+            right: 5%;
+            bottom: 18%;
+        }
+
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+        }
+
+        .circle-one {
+            width: 100px;
+            height: 100px;
+            left: 17%;
+            bottom: 18%;
+        }
+
+        .circle-two {
+            width: 40px;
+            height: 40px;
+            right: 17%;
+            top: 35%;
+        }
+
+        /* SIGNUP BOX */
+
+        .signup-container {
+            width: 100%;
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .signup-box {
+            width: 430px;
+            max-width: 95%;
+            background: rgba(10, 27, 65, 0.90);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.45);
+            backdrop-filter: blur(15px);
+        }
+
+        /* ICON */
+
+        .signup-icon {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 15px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            background: linear-gradient(135deg, #8b35ff, #ff3c9e);
+            box-shadow: 0 0 25px rgba(255,60,158,0.35);
+        }
+
+        .signup-box h1 {
+            text-align: center;
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #b7bdd4;
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        /* INPUTS */
+
+        .input-group {
+            margin-bottom: 18px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #f0f1f7;
+        }
+
+        .input-box {
+            position: relative;
+        }
+
+        .input-box span {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #aeb5cb;
+            font-size: 17px;
+        }
+
+        .input-box input {
+            width: 100%;
+            height: 52px;
+            padding: 0 45px;
+            border: 1px solid rgba(255,255,255,0.18);
+            border-radius: 10px;
+            outline: none;
+            background: rgba(255,255,255,0.04);
+            color: white;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .input-box input::placeholder {
+            color: #7e879f;
+        }
+
+        .input-box input:focus {
+            border-color: #ff3c9e;
+            box-shadow: 0 0 0 3px rgba(255,60,158,0.10);
+        }
+
+        .eye {
+            position: absolute;
+            right: 15px;
+            left: auto !important;
+            cursor: pointer;
+        }
+
+        /* SIGNUP BUTTON */
+
+        .signup-btn {
+            width: 100%;
+            height: 52px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #c43bd6, #ff3c8f);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 5px;
+        }
+
+        .signup-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255,60,143,0.3);
+        }
+
+        /* DIVIDER */
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 25px 0;
+            color: #8f96aa;
+            font-size: 13px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: rgba(255,255,255,0.15);
+        }
+
+        /* SOCIAL */
+
+        .social-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-btn {
+            flex: 1;
+            height: 48px;
+            border: none;
+            border-radius: 9px;
+            background: white;
+            color: #222;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* TERMS */
+
+        .terms {
+            text-align: center;
+            color: #9da5bb;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-top: 22px;
+        }
+
+        .terms a {
+            color: #ff4ca5;
+            text-decoration: none;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                padding: 20px;
+            }
+
+            .logo {
+                font-size: 23px;
+            }
+
+            .login-area span {
+                display: none;
+            }
+
+            .signup-box {
+                padding: 28px 22px;
+            }
+
+            .signup-box h1 {
+                font-size: 24px;
+            }
+
+            .social-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-    <div class="login-container">
-        <h1>ShopEase</h1>
-        <h2>Create Account</h2>
+    <!-- NAVBAR -->
 
-        <form id="signupForm">
+    <header class="navbar">
 
-            <input
-                type="text"
-                id="name"
-                placeholder="Full Name"
-                required
-            >
+        <div class="logo">
+            🛍️ Shop<span>Ease</span>
+        </div>
 
-            <input
-                type="email"
-                id="email"
-                placeholder="Email"
-                required
-            >
+        <div class="login-area">
+            <span>Already have an account?</span>
+            <a href="login.html" class="login-btn">Login</a>
+        </div>
 
-            <input
-                type="password"
-                id="password"
-                placeholder="Password"
-                required
-            >
+    </header>
 
-            <input
-                type="password"
-                id="confirmPassword"
-                placeholder="Confirm Password"
-                required
-            >
 
-            <button type="submit">Sign Up</button>
+    <!-- DECORATIONS -->
 
-        </form>
+    <div class="dots dots-left"></div>
+    <div class="dots dots-right"></div>
 
-        <p>
-            Already have an account?
-            <a href="index.html">Login</a>
-        </p>
-    </div>
+    <div class="circle circle-one"></div>
+    <div class="circle circle-two"></div>
+
+
+    <!-- SIGNUP -->
+
+    <main class="signup-container">
+
+        <div class="signup-box">
+
+            <div class="signup-icon">
+                👤+
+            </div>
+
+            <h1>Create Account</h1>
+
+            <p class="subtitle">
+                Join ShopEase and start shopping
+            </p>
+
+
+            <!-- EMAIL -->
+
+            <div class="input-group">
+
+                <label>Email</label>
+
+                <div class="input-box">
+
+                    <span>✉</span>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- PASSWORD -->
+
+            <div class="input-group">
+
+                <label>Password</label>
+
+                <div class="input-box">
+
+                    <span>🔒</span>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Create a password"
+                        required
+                    >
+
+                    <span class="eye" onclick="togglePassword('password')">
+                        👁
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- CONFIRM PASSWORD -->
+
+            <div class="input-group">
+
+                <label>Confirm Password</label>
+
+                <div class="input-box">
+
+                    <span>🔒</span>
+
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Confirm your password"
+                        required
+                    >
+
+                    <span class="eye"
+                          onclick="togglePassword('confirmPassword')">
+                        👁
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- SIGN UP -->
+
+            <button class="signup-btn" onclick="signup()">
+                Sign Up
+            </button>
+
+
+            <!-- DIVIDER -->
+
+            <div class="divider">
+                or sign up with
+            </div>
+
+
+            <!-- SOCIAL -->
+
+            <div class="social-buttons">
+
+                <button class="social-btn">
+                    🌐 Google
+                </button>
+
+                <button class="social-btn">
+                    ⚫ GitHub
+                </button>
+
+            </div>
+
+
+            <!-- TERMS -->
+
+            <p class="terms">
+
+                By signing up, you agree to our
+                <a href="#">Terms & Conditions</a>
+                and
+                <a href="#">Privacy Policy</a>.
+
+            </p>
+
+        </div>
+
+    </main>
+
 
     <script>
-        document.getElementById("signupForm").addEventListener("submit", function(event) {
-            event.preventDefault();
 
-            const password = document.getElementById("password").value;
-            const confirmPassword = document.getElementById("confirmPassword").value;
+        function togglePassword(id) {
 
-            if (password !== confirmPassword) {
-                alert("Passwords do not match!");
+            const input = document.getElementById(id);
+
+            if (input.type === "password") {
+                input.type = "text";
+            } else {
+                input.type = "password";
+            }
+
+        }
+
+
+        function signup() {
+
+            const email =
+                document.getElementById("email").value.trim();
+
+            const password =
+                document.getElementById("password").value;
+
+            const confirmPassword =
+                document.getElementById("confirmPassword").value;
+
+
+            if (!email || !password || !confirmPassword) {
+
+                alert("Please fill in all fields.");
+
                 return;
             }
 
-            alert("Account created successfully!");
 
-            window.location.href = "index.html";
-        });
+            if (password !== confirmPassword) {
+
+                alert("Passwords do not match.");
+
+                return;
+            }
+
+
+            if (password.length < 6) {
+
+                alert("Password must contain at least 6 characters.");
+
+                return;
+            }
+
+
+            alert("Account created successfully! 🎉");
+
+            window.location.href = "login.html";
+
+        }
+
     </script>
 
 </body>
