@@ -1,8 +1,8 @@
-ShopEase - E-Commerce Website
+#ShopEase - E-Commerce Website
 
 A responsive e-commerce website built using HTML, CSS, and JavaScript.
 
-Features:
+##Features:
 
 - User Login page
 - Responsive design
@@ -14,14 +14,14 @@ Features:
 - Total price calculation
 - Checkout functionality
 
-Technologies Used:
+##Technologies Used:
 
 - HTML5
 - CSS3
 - JavaScript
 - GitHub
 
-Project Structure:
+##Project Structure:
 
 ShopEase
 ├── index.html
@@ -31,13 +31,13 @@ ShopEase
 ├── style.css
 └── script.js
 
-How to Run:
+##How to Run:
 
 1. Download or clone this repository.
 2. Open "index.html" in a browser.
 3. Login to enter the ShopEase home page.
 
-Future Enhancements:
+##Future Enhancements:
 
 - Sign Up and user authentication
 - Product details page
@@ -46,7 +46,7 @@ Future Enhancements:
 - MySQL database
 - Online payment integration
 
-Author:
+##Author:
 
 Rinsha Rose J
 
